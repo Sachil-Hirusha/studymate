@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyMate — AI-Powered Study Companion</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-icon">S</span>
+        <span class="logo-text">StudyMate</span>
+      </a>
+      <div class="nav-links">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#" class="nav-link">Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg-blur hero-blur-left"></div>
+    <div class="hero-bg-blur hero-blur-right"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Now powered by DeepSeek AI
+      </div>
+      <h1 class="hero-title">
+        Your AI-Powered<br />
+        <span class="gradient-text">Study Companion</span>
+      </h1>
+      <p class="hero-subtitle">
+        <span id="typed-text"></span><span class="cursor">|</span>
+      </p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary">
+          🚀 Open Dashboard
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+        <a href="#features" class="btn btn-outline">Learn More ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>Everything you need to <span class="gradient-text">study smarter</span></h2>
+        <p>Powerful features to help you create, organize, and master your study materials.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-indigo">📝</div>
+          <h3>Smart Notes</h3>
+          <p>Create and organize study notes with a clean, intuitive interface. Add subjects, content, and keep everything in one place.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-purple">🤖</div>
+          <h3>AI Summaries</h3>
+          <p>Powered by DeepSeek AI. Get instant bullet-point summaries and quiz questions from your notes with one click.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon feature-icon-emerald">🔍</div>
+          <h3>Quick Search</h3>
+          <p>Find any note instantly with powerful search. Filter by title or subject to get exactly what you need.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq">
+    <div class="section-container">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Got questions? We've got answers.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>How does the AI summarization work?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>StudyMate uses the DeepSeek API to analyze your note content and generate concise bullet-point summaries along with a quiz question to test your understanding.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Is my data secure?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Your notes are stored in MongoDB and only accessible to you. API keys are managed securely through environment variables.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Can I edit my notes?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Absolutely! You can create, edit, and delete notes at any time. All changes are saved instantly to the database.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>What subjects can I use?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>Any subject you can think of — computer science, mathematics, history, languages, and more. StudyMate is subject-agnostic.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="section-container">
+      <h2>Ready to supercharge your studying?</h2>
+      <p>Join thousands of students using StudyMate to organize notes, generate AI summaries, and ace their exams.</p>
+      <a href="#" class="btn btn-white">✨ Get Started Free</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="section-container">
+      <p>&copy; 2026 StudyMate. Built with Next.js &amp; DeepSeek AI.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
