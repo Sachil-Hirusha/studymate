@@ -13,17 +13,26 @@ StudyMate is a full-stack web application that helps you create, organize, and s
 
 ## 📸 Screenshots
 
-### Vite React Client — Dashboard
-![Vite Dashboard](screenshots/01-vite-dashboard.png)
+### Landing Page (Standalone HTML/CSS/JS)
+![Landing Page](screenshots/01-landing-page.png)
 
-### Vite React Client — Dark Mode & Create Note
-![Vite Create Note](screenshots/02-create-note.png)
-
-### Next.js Landing Page
-![Landing Page](screenshots/03-landing-page.png)
+### Next.js Marketing Page
+![Next.js Landing](screenshots/02-nextjs-landing.png)
 
 ### Next.js Notes Dashboard
-![Notes Dashboard](screenshots/04-notes-dashboard.png)
+![Notes Dashboard](screenshots/03-notes-dashboard.png)
+
+### Vite React Client — Dashboard
+![Vite Dashboard](screenshots/04-vite-dashboard.png)
+
+### Vite React Client — Create Note Form
+![Vite Create Note](screenshots/05-vite-create-note.png)
+
+### Vite React Client — Dark Mode
+![Vite Dark Mode](screenshots/06-vite-dark-mode.png)
+
+### Landing Page — FAQ Accordion
+![Landing FAQ](screenshots/07-landing-faq.png)
 
 ## 🛠️ Tech Stack
 
