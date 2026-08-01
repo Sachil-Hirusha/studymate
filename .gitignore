@@ -20,6 +20,8 @@ node_modules/
 
 # production
 /build
+/dist
+/dist-ssr
 
 # misc
 .DS_Store

@@ -101,33 +101,49 @@ After restarting, you can ask Claude:
 
 ```text
 studymate/
-├── src/
+├── landing/                           # Part 1 — standalone HTML/CSS/JS
+│   ├── index.html                     # Marketing landing page
+│   ├── style.css                      # Responsive styles + animations
+│   └── script.js                      # Typing effect, FAQ accordion
+├── client/                            # Part 2 — Vite + React frontend
+│   ├── src/
+│   │   ├── App.jsx                    # Dashboard with search + CRUD
+│   │   ├── App.css                    # Modern styles + animations
+│   │   ├── main.jsx                   # React entry point
+│   │   └── components/
+│   │       ├── NoteCard.jsx           # Note display + delete
+│   │       └── NoteForm.jsx           # Controlled form + validation
+│   └── index.html
+├── src/                               # Next.js main app (Parts 3-8)
 │   ├── app/
-│   │   ├── (marketing)/page.jsx    # Landing page
-│   │   ├── notes/page.jsx          # Dashboard
+│   │   ├── (marketing)/page.jsx       # Landing page
+│   │   ├── notes/page.jsx             # Dashboard
 │   │   ├── api/notes/
-│   │   │   ├── route.js            # GET (list) + POST (create)
+│   │   │   ├── route.js               # GET (list) + POST (create)
 │   │   │   └── [id]/
-│   │   │       ├── route.js        # DELETE + PUT
+│   │   │       ├── route.js           # DELETE + PUT
 │   │   │       └── summarize/
-│   │   │           └── route.js    # AI summarize
-│   │   ├── layout.js               # Root layout + Navbar
-│   │   └── globals.css             # Global styles + animations
+│   │   │           └── route.js       # AI summarize
+│   │   ├── layout.js                  # Root layout + Navbar
+│   │   └── globals.css                # Global styles + animations
 │   ├── components/
 │   │   ├── Navbar.jsx
 │   │   ├── NoteCard.jsx
 │   │   ├── NoteForm.jsx
 │   │   └── NoteList.jsx
 │   ├── lib/
-│   │   ├── mongodb.js              # DB connection helper
-│   │   └── deepseek.js             # DeepSeek API client
+│   │   ├── mongodb.js                 # DB connection helper
+│   │   └── deepseek.js                # DeepSeek API client
 │   └── models/
-│       └── Note.js                 # Mongoose schema
+│       └── Note.js                    # Mongoose schema
 ├── mcp-server/
 │   ├── package.json
-│   └── index.js                    # MCP server (stdio)
+│   └── index.js                       # MCP server (stdio)
+├── scripts/
+│   └── seed.js                        # Database seeder
 ├── .env.example
 ├── .vercelignore
+├── package.json
 └── README.md
 ```
 
