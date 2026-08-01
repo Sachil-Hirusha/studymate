@@ -1,11 +1,13 @@
 import { useState } from 'react'
 
-export default function NoteForm({ onSubmit }) {
-  const [title, setTitle] = useState('')
-  const [subject, setSubject] = useState('')
-  const [content, setContent] = useState('')
+export default function NoteForm({ onSubmit, initialValues, onCancel, submitLabel }) {
+  const [title, setTitle] = useState(initialValues?.title || '')
+  const [subject, setSubject] = useState(initialValues?.subject || '')
+  const [content, setContent] = useState(initialValues?.content || '')
   const [errors, setErrors] = useState({})
   const [submitting, setSubmitting] = useState(false)
+
+  const isEdit = !!initialValues
 
   const validate = () => {
     const e = {}
@@ -22,10 +24,12 @@ export default function NoteForm({ onSubmit }) {
 
     setSubmitting(true)
     try {
-      await onSubmit({ title: title.trim(), subject: subject.trim(), content: content.trim() })
-      setTitle('')
-      setSubject('')
-      setContent('')
+      await onSubmit({ title: title.trim(), subject: subject.trim(), content: content.trim() }, isEdit)
+      if (!isEdit) {
+        setTitle('')
+        setSubject('')
+        setContent('')
+      }
     } catch (err) {
       setErrors({ submit: err.message || 'Failed to save note' })
     } finally {
@@ -81,15 +85,20 @@ export default function NoteForm({ onSubmit }) {
         <div className="error-banner">{errors.submit}</div>
       )}
 
-      <button type="submit" className="btn btn-primary" disabled={submitting}>
-        {submitting ? (
-          <>
-            <span className="spinner-sm" /> Saving...
-          </>
-        ) : (
-          'Add Note'
+      <div className="form-actions">
+        <button type="submit" className="btn btn-primary" disabled={submitting}>
+          {submitting ? (
+            <><span className="spinner-sm" /> Saving...</>
+          ) : (
+            submitLabel || (isEdit ? '💾 Update Note' : '＋ Add Note')
+          )}
+        </button>
+        {onCancel && (
+          <button type="button" className="btn btn-secondary" onClick={onCancel}>
+            Cancel
+          </button>
         )}
-      </button>
+      </div>
     </form>
   )
 }

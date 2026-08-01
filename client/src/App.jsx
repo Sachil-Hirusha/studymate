@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import NoteForm from './components/NoteForm'
 import NoteCard from './components/NoteCard'
 import './App.css'
@@ -11,8 +11,18 @@ export default function App() {
   const [error, setError] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
   const [showForm, setShowForm] = useState(false)
+  const [editingNote, setEditingNote] = useState(null)
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem('studymate-dark') === 'true'
+  })
 
-  const fetchNotes = async () => {
+  // Apply dark mode
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light')
+    localStorage.setItem('studymate-dark', darkMode)
+  }, [darkMode])
+
+  const fetchNotes = useCallback(async () => {
     try {
       setError('')
       const res = await fetch(API_BASE)
@@ -24,11 +34,11 @@ export default function App() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [])
 
   useEffect(() => {
     fetchNotes()
-  }, [])
+  }, [fetchNotes])
 
   const handleAdd = async (noteData) => {
     const res = await fetch(API_BASE, {
@@ -44,9 +54,45 @@ export default function App() {
     setShowForm(false)
   }
 
+  const handleUpdate = async (noteData) => {
+    const res = await fetch(`${API_BASE}/${editingNote._id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(noteData),
+    })
+    if (!res.ok) {
+      const data = await res.json()
+      throw new Error(data.error || 'Failed to update note')
+    }
+    await fetchNotes()
+    setEditingNote(null)
+  }
+
   const handleDelete = async (id) => {
     const res = await fetch(`${API_BASE}/${id}`, { method: 'DELETE' })
     if (!res.ok) throw new Error('Failed to delete note')
+    await fetchNotes()
+  }
+
+  const handleEdit = (note) => {
+    setEditingNote(note)
+    setShowForm(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleCancelEdit = () => {
+    setEditingNote(null)
+  }
+
+  const handleSummarize = async (id) => {
+    const res = await fetch(`${API_BASE}/${id}/summarize`, { method: 'POST' })
+    if (!res.ok) throw new Error('Failed to summarize')
+    await fetchNotes()
+  }
+
+  const handleQuiz = async (id) => {
+    const res = await fetch(`${API_BASE}/${id}/quiz`, { method: 'POST' })
+    if (!res.ok) throw new Error('Failed to generate quiz')
     await fetchNotes()
   }
 
@@ -64,7 +110,16 @@ export default function App() {
             <span className="logo-icon">S</span>
             <span className="logo-text">StudyMate</span>
           </a>
-          <span className="nav-badge">React Client</span>
+          <div className="nav-right">
+            <button
+              className="btn btn-ghost theme-toggle"
+              onClick={() => setDarkMode((v) => !v)}
+              title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {darkMode ? '☀️' : '🌙'}
+            </button>
+            <span className="nav-badge">React Client</span>
+          </div>
         </div>
       </nav>
 
@@ -74,15 +129,29 @@ export default function App() {
             <h1>📚 My Notes</h1>
             <p>Organize and manage your study materials</p>
           </div>
-          <button
-            className="btn btn-primary"
-            onClick={() => setShowForm((v) => !v)}
-          >
-            {showForm ? '✕ Close Form' : '＋ New Note'}
-          </button>
+          <div className="header-buttons">
+            <button
+              className="btn btn-primary"
+              onClick={() => { setShowForm((v) => !v); editingNote && setEditingNote(null) }}
+            >
+              {showForm ? '✕ Close Form' : '＋ New Note'}
+            </button>
+          </div>
         </div>
 
-        {showForm && (
+        {editingNote && (
+          <div className="form-wrapper fade-in" key={`edit-${editingNote._id}`}>
+            <h2>✏️ Edit Note</h2>
+            <NoteForm
+              onSubmit={handleUpdate}
+              initialValues={editingNote}
+              onCancel={handleCancelEdit}
+              submitLabel="💾 Update Note"
+            />
+          </div>
+        )}
+
+        {showForm && !editingNote && (
           <div className="form-wrapper fade-in">
             <h2>📝 Create New Note</h2>
             <NoteForm onSubmit={handleAdd} />
@@ -142,7 +211,13 @@ export default function App() {
                 className="card-enter"
                 style={{ animationDelay: `${i * 0.05}s` }}
               >
-                <NoteCard note={note} onDelete={handleDelete} />
+                <NoteCard
+                  note={note}
+                  onDelete={handleDelete}
+                  onEdit={handleEdit}
+                  onSummarize={handleSummarize}
+                  onQuiz={handleQuiz}
+                />
               </div>
             ))}
           </div>

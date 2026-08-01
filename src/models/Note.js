@@ -19,6 +19,15 @@ const NoteSchema = new mongoose.Schema({
     bullets: [String],
     quizQuestion: String,
   },
+  quiz: {
+    questions: [
+      {
+        question: String,
+        options: [String],
+        correctIndex: Number,
+      },
+    ],
+  },
   createdAt: {
     type: Date,
     default: Date.now,

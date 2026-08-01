@@ -11,6 +11,20 @@ StudyMate is a full-stack web application that helps you create, organize, and s
 - **🔌 MCP Server** — Claude Desktop integration via Model Context Protocol (list and create notes)
 - **📱 Responsive** — Works beautifully on desktop, tablet, and mobile
 
+## 📸 Screenshots
+
+### Vite React Client — Dashboard
+![Vite Dashboard](screenshots/01-vite-dashboard.png)
+
+### Vite React Client — Dark Mode & Create Note
+![Vite Create Note](screenshots/02-create-note.png)
+
+### Next.js Landing Page
+![Landing Page](screenshots/03-landing-page.png)
+
+### Next.js Notes Dashboard
+![Notes Dashboard](screenshots/04-notes-dashboard.png)
+
 ## 🛠️ Tech Stack
 
 | Layer | Technology |
