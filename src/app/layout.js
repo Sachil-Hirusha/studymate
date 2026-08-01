@@ -26,9 +26,23 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col bg-gray-50">
         <Navbar />
         <main className="flex-1">{children}</main>
-        <footer className="border-t border-gray-100 bg-white py-6 mt-auto">
-          <div className="max-w-6xl mx-auto px-4 text-center text-sm text-gray-400">
-            &copy; {new Date().getFullYear()} StudyMate. Built with Next.js &amp; DeepSeek AI.
+        <footer className="border-t border-gray-100 bg-white py-8 mt-auto">
+          <div className="max-w-6xl mx-auto px-4">
+            <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-sm text-gray-400">
+              <span className="flex items-center gap-1.5 font-semibold text-gray-600">
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded bg-gradient-to-br from-indigo-500 to-purple-600 text-white text-xs font-bold">S</span>
+                StudyMate
+              </span>
+              <span className="hidden sm:inline text-gray-200">|</span>
+              <span>&copy; {new Date().getFullYear()} StudyMate. All rights reserved.</span>
+              <span className="hidden sm:inline text-gray-200">|</span>
+              <span>
+                Developed by{" "}
+                <strong className="bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
+                  Sachil Hirusha
+                </strong>
+              </span>
+            </div>
           </div>
         </footer>
       </body>

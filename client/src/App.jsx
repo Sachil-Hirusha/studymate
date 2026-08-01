@@ -224,7 +224,16 @@ export default function App() {
         )}
 
         <footer className="footer">
-          <p>&copy; {new Date().getFullYear()} StudyMate — React Frontend</p>
+          <div className="footer-content">
+            <div className="footer-brand">
+              <span className="footer-logo-icon">S</span>
+              <span>StudyMate</span>
+            </div>
+            <p className="footer-copy">&copy; {new Date().getFullYear()} StudyMate. All rights reserved.</p>
+            <p className="footer-credit">
+              Developed by <span className="developer-name">Sachil Hirusha</span>
+            </p>
+          </div>
         </footer>
       </div>
     </div>
